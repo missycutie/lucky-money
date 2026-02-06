@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 255, 245, 238;
+  --background-end-rgb: 255, 228, 225;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 30, 10, 10;
+    --background-end-rgb: 50, 20, 20;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+/* Lucky Money theme styles */
+.lucky-card {
+  @apply bg-gradient-to-br from-red-600 to-red-700 rounded-2xl shadow-xl p-6 text-white;
+}
+
+.lucky-button {
+  @apply bg-gradient-to-r from-yellow-400 to-yellow-500 text-red-900 font-bold py-3 px-6 rounded-xl shadow-lg hover:from-yellow-300 hover:to-yellow-400 transition-all duration-200 transform hover:scale-105;
+}
+
+.lucky-input {
+  @apply w-full px-4 py-3 rounded-xl border-2 border-red-200 focus:border-red-500 focus:outline-none bg-white text-gray-800;
+}
+
+/* Word drag styles */
+.word-chip {
+  @apply inline-block px-4 py-2 m-1 bg-yellow-100 text-red-800 rounded-lg cursor-move select-none font-medium shadow hover:shadow-md transition-shadow;
+}
+
+.word-chip.dragging {
+  @apply opacity-50 scale-105;
+}
+
+.word-drop-zone {
+  @apply min-h-[60px] p-4 border-2 border-dashed border-red-300 rounded-xl bg-red-50;
+}
+
+/* ===== Lucky Money - Red envelope ===== */
+
+/* Red packet zoom wrapper (claim success) */
+.red-packet-zoom-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: center center;
+}
+
+/* Red Envelope */
+.envelope {
+  position: relative;
+  width: 280px;
+  height: 380px;
+  margin: 0 auto;
+  perspective: 800px;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #d32f2f, #b71c1c);
+  border-radius: 16px;
+  box-shadow:
+    0 8px 32px rgba(183, 28, 28, 0.4),
+    inset 0 1px 0 rgba(255, 215, 0, 0.2);
+  overflow: hidden;
+  border: 2px solid #ffd70040;
+}
+
+.envelope-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    radial-gradient(circle at 20% 80%, #ffd70010 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, #ffd70010 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Gold seal circle */
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #ffd700, #f9a825);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 15px #ffd70060,
+    0 0 30px #ffd70030,
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  z-index: 2;
+}
+
+/* Envelope flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, #c62828, #d32f2f);
+  border-radius: 16px 16px 0 0;
+  transform-origin: top center;
+  z-index: 3;
+  border-bottom: 2px solid #ffd70040;
+  clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+}
+
+.envelope-flap.open {
+  animation: flapOpen 0.6s ease-out forwards;
+  transform-style: preserve-3d;
+}
+
+/* Envelope gold border pattern */
+.envelope-border-pattern {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 1px solid #ffd70030;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Gold shimmer overlay */
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #ffd70020 25%,
+    #ffd70040 50%,
+    #ffd70020 75%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Celebration coin */
+.celebration-coin {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe082, #ffd700, #f9a825);
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.5);
+  z-index: 50;
+  pointer-events: none;
+}
+
+.celebration-coin::after {
+  content: '$';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: bold;
+  color: #b71c1c;
+}
+
+/* Confetti piece */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Horse decoration */
+.horse-decoration {
+  display: inline-block;
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Lucky pattern background */
+.lucky-pattern {
+  background-image:
+    radial-gradient(circle at 25% 25%, #ffd70008 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, #ffd70008 0%, transparent 50%);
+}
+
+/* Decorative corner ornaments */
+.corner-ornament::before,
+.corner-ornament::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ffd70030;
+  pointer-events: none;
+}
+
+.corner-ornament::before {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 8px 0 0 0;
+}
+
+.corner-ornament::after {
+  bottom: 12px;
+  right: 12px;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 8px 0;
+}
+
+/* Success card glow */
+.success-glow {
+  box-shadow:
+    0 0 20px #ffd70040,
+    0 0 60px #ffd70020;
+}
+
+/* ===== Animated sparkle particles (CSS-only) ===== */
+.sparkle-field::before,
+.sparkle-field::after {
+  content: '✨';
+  position: fixed;
+  font-size: 1.2rem;
+  pointer-events: none;
+  opacity: 0;
+  animation: sparkleFloat 4s ease-in-out infinite;
+}
+
+.sparkle-field::before {
+  top: 20%;
+  left: 30%;
+  animation-delay: 0s;
+}
+
+.sparkle-field::after {
+  top: 60%;
+  right: 25%;
+  animation-delay: 2s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
+  25% { opacity: 0.6; transform: translateY(-20px) scale(1); }
+  50% { opacity: 0.8; transform: translateY(-40px) scale(1.2); }
+  75% { opacity: 0.4; transform: translateY(-60px) scale(0.8); }
+}
+
+/* Glowing trail for running elements */
+.glow-trail {
+  filter: drop-shadow(0 0 8px #ffd70080) drop-shadow(0 0 20px #ffd70040);
+}
+
+/* Pulsing background circles */
+.pulse-bg-circle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #ffd70015 0%, transparent 70%);
+  animation: pulseBg 4s ease-in-out infinite;
+}
+
+@keyframes pulseBg {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+
+/* Firework burst (claim success overlay) */
+@keyframes fireworkBurst {
+  0% { transform: scale(0); opacity: 0; }
+  25% { transform: scale(0.8); opacity: 0.9; }
+  100% { transform: scale(2); opacity: 0; }
+}

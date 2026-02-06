@@ -1,0 +1,13 @@
+{
+  "name": "lucky-money",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "cd packages/frontend && npm run dev",
+    "build": "cd packages/frontend && npm run build",
+    "compile": "cd packages/evm && npm run compile",
+    "test": "cd packages/evm && npm run test",
+    "deploy": "cd packages/evm && npm run deploy"
+  },
+  "devDependencies": {}
+}

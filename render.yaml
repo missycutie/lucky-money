@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: lucky-money-frontend
+    env: node
+    plan: free
+    buildCommand: cd packages/frontend && npm install && npm run build
+    startCommand: cd packages/frontend && npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.x
+      - key: NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID
+        sync: false
+      - key: NEXT_PUBLIC_LUCKY_MONEY_ADDRESS
+        value: 0xE63e804DA615F6b3fa88F9d5331344b9A67A945D
+      - key: NEXT_PUBLIC_QUIZ_REWARD_ADDRESS
+        value: 0x5E389da43d0b7B413Cd436bcC8ADF746C2094de2
