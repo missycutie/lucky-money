@@ -3,8 +3,9 @@ services:
     name: lucky-money-frontend
     env: node
     plan: free
-    buildCommand: cd packages/frontend && npm install && npm run build
-    startCommand: cd packages/frontend && npm start
+    rootDir: packages/frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
     envVars:
       - key: NODE_VERSION
         value: 20.x
